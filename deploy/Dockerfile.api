@@ -1,0 +1,19 @@
+FROM python:3.13.16-alpine3.24
+
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 MUSIC_ROOT=/music NIGHTWAVE_API_PORT=8080
+WORKDIR /app
+COPY server/requirements.txt /app/requirements.txt
+COPY server/requirements-remote.txt /app/requirements-remote.txt
+RUN pip install --no-cache-dir --disable-pip-version-check -r /app/requirements.txt
+COPY server/library_server.py /app/library_server.py
+COPY server/metadata_cache.py /app/metadata_cache.py
+COPY server/playlist_store.py /app/playlist_store.py
+COPY server/remote_sources.py /app/remote_sources.py
+COPY server/remote_protocols.py /app/remote_protocols.py
+COPY server/remote_streaming.py /app/remote_streaming.py
+COPY server/profile_store.py /app/profile_store.py
+RUN chmod 755 /app && chmod 644 /app/library_server.py /app/metadata_cache.py /app/playlist_store.py /app/requirements.txt
+
+USER 1000:1001
+EXPOSE 8080
+CMD ["python", "/app/library_server.py"]

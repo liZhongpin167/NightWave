@@ -1,0 +1,71 @@
+name: ${NIGHTWAVE_PROJECT:-nightwave-portable}
+
+services:
+  cache-init:
+    image: nightwave-library:${IMAGE_VERSION:?请使用完整离线包启动}
+    pull_policy: never
+    user: "0:0"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, FOWNER]
+    environment:
+      MUSIC_UID: ${MUSIC_UID:-1000}
+      MUSIC_GID: ${MUSIC_GID:-1000}
+    entrypoint: ["python", "-c"]
+    command:
+      - 'import os; os.chown("/cache", int(os.environ["MUSIC_UID"]), int(os.environ["MUSIC_GID"])); os.chmod("/cache", 0o750)'
+    volumes:
+      - cache:/cache
+    restart: "no"
+
+  library:
+    image: nightwave-library:${IMAGE_VERSION:?请使用完整离线包启动}
+    pull_policy: never
+    user: "${MUSIC_UID:-1000}:${MUSIC_GID:-1000}"
+    restart: unless-stopped
+    depends_on:
+      cache-init:
+        condition: service_completed_successfully
+    environment:
+      MUSIC_ROOT: /music
+      NIGHTWAVE_API_PORT: "8080"
+      NIGHTWAVE_CACHE_ROOT: /cache
+    volumes:
+      - type: bind
+        source: ${MUSIC_LIBRARY_PATH:?请指定音乐目录}
+        target: /music
+        read_only: true
+        bind:
+          create_host_path: false
+      - cache:/cache
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3).read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  web:
+    image: nightwave-music:${IMAGE_VERSION:?请使用完整离线包启动}
+    pull_policy: never
+    entrypoint: ["nginx"]
+    command: ["-g", "daemon off;"]
+    restart: unless-stopped
+    depends_on:
+      library:
+        condition: service_healthy
+    ports:
+      - "${NIGHTWAVE_BIND_IP:-127.0.0.1}:${NIGHTWAVE_PORT:-18990}:80"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+
+volumes:
+  cache:
+    labels:
+      io.nightwave.role: metadata-cache

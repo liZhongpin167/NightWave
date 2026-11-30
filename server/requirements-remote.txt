@@ -1,0 +1,11 @@
+# Version pins verified against the projects' PyPI release records, 2026-11-23.
+paramiko==5.1.0
+smbprotocol==1.17.0
+# Lock the dependencies bundled for Linux CPython 3.13 (musl amd64).
+bcrypt==5.0.0
+cryptography==50.0.2
+invoke==3.0.3
+pynacl==1.6.2
+pyspnego==0.12.4
+cffi==2.1.1
+pycparser==3.12

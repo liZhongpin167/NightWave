@@ -1,0 +1,26 @@
+name: nightwave-https
+
+services:
+  https:
+    image: nightwave-music:offline-20261003-v3
+    pull_policy: never
+    restart: unless-stopped
+    entrypoint: ["sh", "/etc/nightwave/entrypoint.sh"]
+    network_mode: host
+    volumes:
+      - type: bind
+        source: /usr/trim/var/trim_connect/ssls/music.example.com
+        target: /certs
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./nginx.template.conf:/etc/nightwave/nginx.template.conf:ro
+      - ./entrypoint.sh:/etc/nightwave/entrypoint.sh:ro
+      - ./private/htpasswd:/etc/nightwave/htpasswd:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      io.nightwave.role: https-entry

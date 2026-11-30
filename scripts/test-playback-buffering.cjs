@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('dist/app.js','utf8');
+const start=source.indexOf('  function syncPlayback() {'),end=source.indexOf("  ['waiting'",start);
+const buttons=[{attrs:{},getAttribute(k){return this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]}}],classes={};
+const audio={paused:false,ended:false,readyState:1};
+const context={audio,currentTrack:()=>({id:'test'}),handoffPlaying:false,$$:()=>buttons,icon:x=>x,window:{NightwaveMotion:{playback(){}}},document:{body:{classList:{toggle:(k,v)=>classes[k]=v}}},state:{motion:true},reduced:{matches:false},navigator:{},syncAtmosphere(){},revealFocusControls(){},syncCurrentRows(){},syncQueueCurrent(){},syncPositionState(){}};
+vm.runInNewContext(source.slice(start,end),context);
+context.syncPlayback();assert.equal(buttons[0].attrs['aria-busy'],'true');assert.equal(buttons[0].attrs['aria-label'],'暂停');assert.equal(classes['motion-off'],true);assert.equal(classes['is-playing'],false);
+audio.readyState=4;context.syncPlayback();assert.equal(buttons[0].attrs['aria-busy'],'false');assert.equal(buttons[0].attrs.title,undefined);assert.equal(classes['is-playing'],true);
+audio.paused=true;context.syncPlayback();assert.equal(buttons[0].attrs['aria-label'],'播放');assert.equal(classes['motion-off'],true);
+console.log('PASS: buffering preserves pause, suspends playback motion, and clears when ready or paused');

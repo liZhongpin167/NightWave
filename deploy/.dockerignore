@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!Dockerfile.api
+!nginx.conf
+!site/
+!site/**
+!server/
+!server/library_server.py
+!server/metadata_cache.py
+!server/playlist_store.py
+!server/requirements.txt
+
+!server/requirements-remote.txt
+!server/remote_sources.py
+!server/remote_protocols.py
+!server/remote_streaming.py
+!server/profile_store.py

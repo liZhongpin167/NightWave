@@ -1,0 +1,169 @@
+/* Flow library polish. No geometry changes on phones or other themes. */
+/* One continuous desktop atmosphere on every library route and theme. */
+@media(min-width:901px){
+ html[data-nw-theme] body{background:transparent}
+ html[data-nw-theme] body .workspace,html[data-nw-theme] body #main-content{background:transparent}
+ html[data-nw-theme="midnight"] body>.ambient{background:#050f1d}
+ html[data-nw-theme="flow"] body>.ambient{background:#161b2a}
+ html[data-nw-theme] body>.ambient .color-cloud{width:90vw;height:100vh;border-radius:50%;background-color:transparent;background-image:radial-gradient(ellipse closest-side,currentColor 0%,color-mix(in srgb,currentColor 80%,transparent) 25%,color-mix(in srgb,currentColor 36%,transparent) 58%,color-mix(in srgb,currentColor 10%,transparent) 80%,transparent 100%);filter:blur(22px);animation:nw-library-mist 28s ease-in-out infinite alternate}
+ html[data-nw-theme] body>.ambient .cloud-a{left:-24%;top:-43%}
+ html[data-nw-theme] body>.ambient .cloud-b{right:-25%;top:-22%;animation-delay:-12s;animation-direction:alternate-reverse}
+ html[data-nw-theme] body>.ambient .cloud-c{left:5%;bottom:-48%;animation-delay:-7s}
+ html[data-nw-theme] body.motion-off>.ambient .color-cloud,
+ html[data-nw-theme] body.motion-disabled>.ambient .color-cloud{animation-play-state:paused}
+}
+@keyframes nw-library-mist{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(5%,4%,0) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){html[data-nw-theme] body>.ambient .color-cloud{animation:none}}
+/* The three classic layouts use the available desktop width for four albums. */
+@media(min-width:1200px){
+ html:is([data-nw-theme="original"],[data-nw-theme="midnight"],[data-nw-theme="roam"]) .album-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+}
+.flow-lyrics-toggle,.flow-lyrics-setting{display:none}
+@media(min-width:901px){
+ html[data-nw-theme="flow"] .flow-lyrics-toggle{display:inline-flex}
+ html[data-nw-theme="flow"] .flow-lyrics-setting{display:flex;align-items:center;gap:10px;margin-top:16px}
+ html[data-nw-theme="flow"] #immersive .lyric-stage{transition:opacity var(--nw-ui-duration,180ms) ease,visibility var(--nw-ui-duration,180ms) ease}
+ html[data-nw-theme="flow"] #immersive.flow-hide-lyrics .lyric-stage{opacity:0;visibility:hidden;pointer-events:none}
+ html[data-nw-theme="flow"] body.motion-disabled #immersive .lyric-stage{transition:none}
+ html[data-nw-theme="flow"] .sidebar{background:linear-gradient(150deg,#8794b50d,#25304418 50%,#151d2c28);border-color:transparent;box-shadow:inset 0 0 38px 12px #171c2b80}
+ html[data-nw-theme="flow"] .sidebar-nav a.active{background:linear-gradient(110deg,#b9dcf71c,#b9dcf708);box-shadow:inset 0 0 12px #cbe8ff08}
+ html[data-nw-theme="flow"] .shortcut{border-color:transparent;box-shadow:inset 0 0 34px 12px #171c2b80}
+ html[data-nw-theme="flow"] .shortcut-roam,
+ html[data-nw-theme="flow"] .shortcut-recent.has-cover{background:#171c2b}
+ html[data-nw-theme="flow"] .shortcut-roam::before,
+ html[data-nw-theme="flow"] .shortcut-recent.has-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#11172599,#11172533),var(--shortcut-cover,var(--cover-url)) center/cover!important;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+ html[data-nw-theme="flow"] .shortcut::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 30px 8px #161b2a66;pointer-events:none;z-index:-1}
+ html[data-nw-theme="flow"] .shortcut-roam::before{background:linear-gradient(90deg,#111725b3,#11172522),linear-gradient(180deg,#161b2a33,transparent 30%,#161b2a55)}
+ html[data-nw-theme="flow"] .shortcut-favorites{background:transparent;border-color:transparent;box-shadow:none}
+ html[data-nw-theme="flow"] .shortcut-favorites::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(ellipse at 75% 15%,#73536966,transparent 78%),linear-gradient(135deg,#352937aa,#22233488);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+ html[data-nw-theme="flow"] .shortcut-favorites::after{box-shadow:none}
+ html[data-nw-theme="flow"] .shortcut-recent{background:radial-gradient(ellipse at 75% 15%,#507c8766,transparent 78%),linear-gradient(135deg,#263c4aaa,#222b3e88)}
+ html[data-nw-theme="flow"] .track-select{border-radius:12px;border:0;background:transparent;box-shadow:none;overflow:hidden}
+ html[data-nw-theme="flow"] .track-select:hover{background-color:transparent;box-shadow:none}
+ html[data-nw-theme="flow"] .track-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+ html[data-nw-theme="flow"] .track-row.is-current{background:linear-gradient(90deg,#c4c9f012,#c4c9f006);border-color:#ffffff08}
+ html[data-nw-theme="flow"] #dock{isolation:isolate;border-radius:26px;background:linear-gradient(115deg,#366d7b80,#65546c85,#814b6480);border:1px solid #e6eaff25;box-shadow:inset 0 1px 0 #ffffff0c,inset 0 0 20px #dce5ff08,0 12px 34px #0004;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ html[data-nw-theme="flow"] #dock .dock-song{border:0;border-radius:16px;background:transparent;box-shadow:none;padding:5px 8px;min-width:0}
+ html[data-nw-theme="flow"] #dock .dock-song:hover{background-color:#ffffff08;box-shadow:none}
+ html[data-nw-theme="flow"] #dock .dock-song:focus-visible{border-radius:16px;outline:2px solid var(--accent);outline-offset:2px}
+}
+@media(prefers-reduced-motion:reduce){html[data-nw-theme="flow"] #immersive .lyric-stage{transition:none}}
+.desktop-glass-setting{display:none}
+@media(min-width:901px){
+ .desktop-glass-setting{display:flex;align-items:center;gap:12px;margin-top:16px}
+ .desktop-glass-setting input{flex:1;min-width:60px}
+ .desktop-glass-setting output{min-width:44px;text-align:right}
+ html:not([data-nw-theme="flow"]) .flow-background-setting{display:none}
+ /* One clipped backdrop surface, including the rounded ends and child hover fills. */
+ html[data-nw-theme] body #dock{overflow:hidden;isolation:isolate;clip-path:inset(0 round 26px);backdrop-filter:blur(var(--dock-blur,28px))!important;-webkit-backdrop-filter:blur(var(--dock-blur,28px))!important}
+ html[data-nw-theme] body #dock .dock-song{border-radius:16px;background:transparent}
+ html[data-nw-theme] body #dock :focus-visible{outline-offset:-2px}
+ html[data-nw-theme="flow"] body.player-open .workspace,
+ html[data-nw-theme="flow"] body.player-open .sidebar{visibility:visible}
+ /* The drifting highlight moved its rounded silhouette away from the shell,
+    exposing a growing crescent at either end. Keep the highlight stationary. */
+ html[data-nw-theme] body #dock::after{inset:0;border-radius:inherit;animation:none!important;transform:none!important;opacity:.72}
+ html[data-nw-theme="flow"] #immersive::before,
+ html[data-nw-theme="flow"] #immersive:not(.focus-mode)::before{background:linear-gradient(rgb(8 10 14 / calc(var(--flow-background-shade,.4)*.7)),rgb(8 10 14 / calc(var(--flow-background-shade,.4)*.95))),var(--ambient-art-url,none) center/cover}
+ html[data-nw-theme="flow"] #immersive .immersive-grid::after,
+ html[data-nw-theme="flow"] #immersive:not(.focus-mode) .immersive-grid::after,
+ html[data-nw-theme="flow"] #immersive.focus-mode .immersive-grid::after{background:linear-gradient(180deg,rgb(8 10 14 / calc(var(--flow-background-shade,.4)*.18)),rgb(8 10 14 / calc(var(--flow-background-shade,.4)*.35)) 65%,rgb(8 10 14 / calc(var(--flow-background-shade,.4)*.65)))}
+ html[data-nw-theme="flow"] #immersive[data-player-layout] .big-cover,
+ html[data-nw-theme="flow"] #immersive:not(.focus-mode)[data-player-layout] .big-cover,
+ html[data-nw-theme="flow"] #immersive.focus-mode[data-player-layout] .big-cover{opacity:calc(.9 - var(--flow-background-shade,.4)*.55)}
+}
+
+/* Album selection is shared across themes; only Flow feathers the art edges. */
+html[data-nw-theme] .shortcut-favorites.has-cover,
+html[data-nw-theme] .shortcut-recent.has-cover{background:linear-gradient(90deg,#111725b3,#11172544),var(--shortcut-cover) center/cover}
+@media(min-width:901px){
+ html[data-nw-theme="flow"] .shortcut-favorites.has-cover,
+ html[data-nw-theme="flow"] .shortcut-recent.has-cover{background:#171c2b}
+ html[data-nw-theme="flow"] .shortcut-favorites.has-cover::before{background:linear-gradient(90deg,#11172599,#11172533),var(--shortcut-cover) center/cover}
+}
+
+@media(min-width:901px){
+ html[data-nw-theme="flow"] .album-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#17202a00 20%,#17202a0d 40%,#17202a55 65%,#17202ae6 100%)}
+ html[data-nw-theme="flow"] .album-card .album-card-meta{background:transparent!important;translate:none!important;scale:1!important}
+}
+
+/* Each theme keeps its own lyric preference without moving the player layout. */
+.theme-lyrics-toggle{display:inline-flex}
+/* Classic and wide layouts share a full-width lyric viewport in Midnight. */
+@media(min-width:901px){
+ html[data-nw-theme="midnight"] #immersive[data-player-layout] .lyric-stage{flex-direction:column;align-items:stretch;min-width:0}
+ html[data-nw-theme="midnight"] #immersive[data-player-layout] .lyric-window{width:100%;min-width:0;flex:1 1 auto}
+ html[data-nw-theme="midnight"] #immersive .midnight-tools{border-color:transparent;background:transparent;box-shadow:none}
+}
+@media(min-width:901px){
+ html[data-nw-theme="midnight"] #immersive[data-player-layout] .immersive-grid{border-color:transparent;box-shadow:none;mask-image:none;-webkit-mask-image:none}
+ html[data-nw-theme] #queue-dialog .queue-track.active{border-color:transparent;background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--accent) 20%,transparent),color-mix(in srgb,var(--accent) 10%,transparent) 60%,transparent 100%);box-shadow:none!important}
+}
+@media(min-width:901px){html[data-nw-theme="midnight"] .immersive-actions .theme-lyrics-toggle{display:none}}
+/* Shared translucent drawers keep the player visible through frosted glass. */
+@media(min-width:901px){
+ html[data-nw-theme] body :is(#queue-dialog,.midnight-collection-dialog){background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--c1) 18%,transparent),transparent 68%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--c2) 14%,transparent),transparent 68%),rgb(18 24 35 / .66);backdrop-filter:blur(28px) saturate(120%);-webkit-backdrop-filter:blur(28px) saturate(120%);border-color:#e1e8ff28;box-shadow:inset 0 1px #ffffff0c,-12px 0 50px #0004}
+ html[data-nw-theme] body #queue-dialog::before{filter:blur(24px) saturate(110%);opacity:.09}
+ html[data-nw-theme] body #queue-dialog::after{opacity:.28}
+}
+/* A single frosted preferences surface; blur stays inside the panel. */
+html[data-nw-theme] body #listening-dialog[open]{background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--c1) 30%,transparent),transparent 70%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--c2) 24%,transparent),transparent 70%),linear-gradient(#ffffff06,#ffffff02),rgb(32 36 46 / .38);backdrop-filter:blur(28px) saturate(115%);-webkit-backdrop-filter:blur(28px) saturate(115%);border:1px solid #e1e8ff24;box-shadow:inset 0 1px #ffffff18,0 14px 42px #0003}
+.theme-lyrics-setting{display:flex;align-items:center;gap:10px;margin-top:16px}
+html[data-nw-theme] #immersive .lyric-stage{transition:opacity var(--nw-ui-duration,180ms) ease,visibility var(--nw-ui-duration,180ms) ease}
+html[data-nw-theme] #immersive.theme-hide-lyrics .lyric-stage{opacity:0!important;visibility:hidden!important;pointer-events:none}
+@media(prefers-reduced-motion:reduce){html[data-nw-theme] #immersive .lyric-stage{transition:none}}
+
+.midnight-material-setting{display:none}
+@media(min-width:901px){
+ html[data-nw-theme="midnight"] .midnight-material-setting{display:flex}
+ html[data-nw-theme="midnight"] #immersive .big-cover{filter:blur(var(--midnight-art-blur,0px))}
+ html[data-nw-theme="midnight"] #immersive .immersive-grid::after{background:linear-gradient(110deg,color-mix(in srgb,var(--c1) var(--midnight-mist,20%),transparent),color-mix(in srgb,var(--c2) var(--midnight-mist,20%),transparent));backdrop-filter:blur(var(--midnight-mist-blur,3.2px));-webkit-backdrop-filter:blur(var(--midnight-mist-blur,3.2px))}
+}
+
+.midnight-edge-halo{display:none}
+@media(min-width:901px){
+ html[data-nw-theme="midnight"] #immersive .midnight-edge-halo{display:block;position:absolute;inset:92px 32px 28px 120px;margin:auto;max-width:1320px;max-height:700px;border-radius:30px;pointer-events:none;z-index:1;background:none;opacity:var(--midnight-edge-opacity,.4);overflow:visible}
+}
+@media(min-width:901px) and (max-height:650px){html[data-nw-theme="midnight"] #immersive .midnight-edge-halo{inset:76px 20px 16px 108px}}
+
+@media(min-width:901px){
+ html[data-nw-theme="midnight"] #immersive .midnight-edge-halo::before{content:"";position:absolute;left:calc(0px - var(--midnight-edge,12px));top:calc(0px - var(--midnight-edge,12px));bottom:calc(0px - var(--midnight-edge,12px));width:calc((100% - 72px)/2.08 + var(--midnight-edge,12px)*2);background:var(--cover-url,none) center/cover;border-radius:30px;filter:blur(calc(var(--midnight-edge,12px)*.12));mask-image:linear-gradient(90deg,transparent,#000 var(--midnight-edge,12px),#000 calc(100% - var(--midnight-edge,12px)),transparent),linear-gradient(180deg,transparent,#000 var(--midnight-edge,12px),#000 calc(100% - var(--midnight-edge,12px)),transparent);mask-composite:intersect}
+}
+
+/* Shared glass surfaces and controls across all four desktop themes. */
+@media(min-width:901px){
+ html[data-nw-theme] body :is(#listening-dialog,#queue-dialog,.midnight-collection-dialog){background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--c1) 30%,transparent),transparent 70%),radial-gradient(ellipse at 100% 100%,color-mix(in srgb,var(--c2) 24%,transparent),transparent 70%),linear-gradient(#ffffff06,#ffffff02),rgb(32 36 46 / .38);backdrop-filter:blur(28px) saturate(115%);-webkit-backdrop-filter:blur(28px) saturate(115%);border-color:#e1e8ff24;box-shadow:inset 0 1px #ffffff18,0 14px 42px #0003}
+ html[data-nw-theme] #listening-dialog select{background-color:#151c2b40;border:1px solid #e5eeff30;border-radius:14px;box-shadow:inset 0 1px #ffffff09;transition:background-color 180ms ease,border-color 180ms ease}
+ html[data-nw-theme] #listening-dialog select:hover{background-color:#ffffff12;border-color:#e5eeff60}
+ html[data-nw-theme] #listening-dialog select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ html[data-nw-theme] #listening-dialog select option{background:#252a35;color:#f4f5fa}
+ html[data-nw-theme] body.player-open .workspace,html[data-nw-theme] body.player-open .sidebar{visibility:visible}
+ html[data-nw-theme] body.player-open>.ambient{visibility:visible}
+ .library-atmosphere-art{display:none;position:absolute;inset:-6%;background-position:center;background-size:cover;opacity:0;filter:brightness(1.22) saturate(1.12);transition:opacity 1200ms ease;pointer-events:none}
+ html[data-nw-theme="original"] .library-atmosphere-art{display:block}
+ html[data-nw-theme="original"] .library-atmosphere-art.is-visible{opacity:.62}
+ body.motion-disabled .library-atmosphere-art{transition:none}
+}
+@media(prefers-reduced-motion:reduce){.library-atmosphere-art,html[data-nw-theme] #listening-dialog select{transition:none}}
+
+/* Feather only shortcut surfaces; labels, focus rings and hit areas stay crisp. */
+html[data-nw-theme] .shortcut-grid .shortcut{
+ background:transparent!important;border-color:transparent;box-shadow:none;
+}
+html[data-nw-theme] .shortcut-grid .shortcut::before{
+ content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(ellipse at 80% 10%,#80678188,transparent 75%),linear-gradient(135deg,#503040bb,#2e283c99)!important;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent),linear-gradient(180deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent),linear-gradient(180deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+html[data-nw-theme] .shortcut-grid .shortcut-roam::before,
+html[data-nw-theme] .shortcut-grid .shortcut.has-cover::before{
+ background:linear-gradient(90deg,#111725aa,#11172533),var(--shortcut-cover,var(--cover-url)) center/cover!important;
+}
+html[data-nw-theme] .shortcut-grid .shortcut-recent:not(.has-cover)::before{
+ background:radial-gradient(ellipse at 80% 10%,#507c8777,transparent 75%),linear-gradient(135deg,#263c4abb,#222b3e99)!important;
+}
+html[data-nw-theme] .shortcut-grid .shortcut::after{content:none;box-shadow:none}
+html[data-nw-theme] .shortcut-grid .shortcut:hover{box-shadow:none}
+html[data-nw-theme] .shortcut-grid .shortcut:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

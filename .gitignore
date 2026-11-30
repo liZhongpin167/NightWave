@@ -1,0 +1,37 @@
+.sites-runtime/
+.env
+.env.*
+!.env.example
+site-deploy.tar.gz
+node_modules/
+.qa/
+.test-deps/
+.venv/
+venv/
+.pytest_cache/
+release/
+__pycache__/
+deploy-offline/nightwave-images.tar
+**/__pycache__/
+**/private/
+**/login.txt
+**/curl.conf
+*.sqlite3
+*.db
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+
+# Local preview instances and working notes; never ship credentials or logs.
+scripts/local-preview-*/
+*.log
+CHECKPOINT_*.md
+WORK_HANDOFF_*.md
+docs/upgrade-20261124/
+
+# Private hosting metadata and local verification output.
+.openai/

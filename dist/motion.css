@@ -1,0 +1,41 @@
+/* Interaction motion is owned by motion.js. Themes supply only appearance. */
+html body .view-in,html body .view-static,html body .album-row-enter,html body .queue-enter,html body .album-detail-cover,html body .album-detail-info{animation:none!important}
+html body dialog,html body dialog[open]{animation:none!important;transition:none!important}
+html body .big-cover,html body .dock-cover,html body #phone-clock-cover,html body .immersive,html body .immersive-grid{animation:none!important;transition:none!important}
+html body .album-card,html body .shortcut,html body .recent-track,html body .playlist-card{animation:none!important;transform:none;translate:none;transition:background-color var(--nw-ui-duration,180ms) ease,box-shadow var(--nw-ui-duration,180ms) ease,border-color var(--nw-ui-duration,180ms) ease}
+html body button,html body a{scale:1;transition:background-color var(--nw-ui-duration,180ms) ease,color var(--nw-ui-duration,180ms) ease,box-shadow var(--nw-ui-duration,180ms) ease}
+html body button:active:not(:disabled){scale:1;background-color:rgba(255,255,255,.12)}
+html body .nw-cover-ghost{display:block;max-width:none;max-height:none;border:0;box-shadow:none;transform:none;scale:1;animation:none!important;transition:none!important}
+html body .color-cloud{transition:color var(--nw-background-duration,1000ms) ease}
+html body .immersive-art{transition:opacity var(--nw-background-duration,1000ms) ease}
+html body .lyric-list{transition:transform .42s cubic-bezier(.22,1,.36,1)}
+html body .button-glow,html body button.nw-click-flash::after{display:none!important}
+.motion-disabled .lyric-list,.motion-disabled .color-cloud,.motion-disabled .immersive-art{transition:none!important}
+@media(prefers-reduced-motion:reduce){html body button,html body a,html body .lyric-list,html body .color-cloud,html body .immersive-art{transition:none!important}}
+
+html[data-nw-theme] body .album-card:hover,html[data-nw-theme] body .shortcut:hover,html[data-nw-theme] body .recent-track:hover{transform:none;translate:none}
+@media(min-width:901px){html[data-nw-theme="midnight"] #immersive[data-player-layout] .track-heading{display:block}}
+
+/* Keep feedback independent from playback state; only atmosphere sleeps on pause. */
+html body button,html body a{transition:scale var(--nw-ui-duration,180ms) cubic-bezier(.22,1,.36,1),background-color var(--nw-ui-duration,180ms) ease,color var(--nw-ui-duration,180ms) ease,box-shadow var(--nw-ui-duration,180ms) ease}
+html body button:active:not(:disabled){scale:.97}
+html body button:focus-visible,html body a:focus-visible{outline:2px solid var(--accent,#d4b5f1);outline-offset:4px}
+html body input,html body select{transition:border-color var(--nw-ui-duration,180ms) ease,box-shadow var(--nw-ui-duration,180ms) ease}
+html body input:focus-visible,html body select:focus-visible{box-shadow:0 0 0 3px #cbb5ed25}
+html body .track-row{transition:background-color var(--nw-ui-duration,180ms) ease,box-shadow var(--nw-ui-duration,180ms) ease}
+html body .motion-disabled button,html body .motion-disabled a{transition:none!important}
+html body .motion-disabled button:active:not(:disabled){scale:1}
+@media(prefers-reduced-motion:reduce){html body button,html body a,html body input,html body select,html body .track-row{transition:none!important}html body button:active:not(:disabled){scale:1}}
+
+@keyframes nw-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes nw-backdrop-out{from{opacity:1}to{opacity:0}}
+html body dialog[open]::backdrop{animation:nw-backdrop-in var(--nw-dialog-enter,280ms) ease both}
+html body dialog.nw-closing[open]::backdrop{animation:nw-backdrop-out var(--nw-dialog-exit,220ms) ease both}
+html body.motion-disabled dialog::backdrop{animation:none!important}
+@media(prefers-reduced-motion:reduce){html body dialog::backdrop{animation:none!important}}
+
+/* Keep long libraries out of the render work for each theme/control change. */
+.track-list .track-row:not(.list-head){content-visibility:auto;contain-intrinsic-size:auto 96px}
+#main-content{contain:layout style}
+html[data-nw-theme] #immersive .immersive-grid{contain:layout style}
+html[data-nw-theme] #immersive .immersive-backdrop{contain:paint}

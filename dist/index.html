@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script src="device-source.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101018">
+  <meta name="description" content="夜航音乐：流动色彩、沉浸歌词与悬浮播放条。">
+  <title>夜航 · 音乐</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23151524'/%3E%3Cpath d='M8 18v-4m5 10V8m6 13V11m6 7v-4' stroke='%23c9b6ff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="atmosphere.css">
+  <link rel="stylesheet" href="listening.css">
+  <link rel="stylesheet" href="rendering.css">
+  <link rel="stylesheet" href="remote-libraries.css">
+  <script src="album-colors.js" defer></script>
+  <script src="ambient-textures.js" defer></script>
+  <script src="meteor-field.js" defer></script>
+  <script src="library-tools.js" defer></script>
+  <script src="library-cache.js" defer></script>
+  <script src="library-upload.js" defer></script>
+  <script src="listening.js" defer></script>
+  <script src="mobile-player.js" defer></script>
+  <script src="lyric-pairing.js" defer></script>
+  <script src="motion.js?v=20261128-settings-parent" defer></script>
+  <script src="profile-sync.js" defer></script>
+  <script src="album-discovery.js" defer></script>
+  <script src="app.js?v=20261130-remove-enrichment" defer></script>
+  <script src="remote-libraries.js" defer></script>
+<link rel="stylesheet" href="themes.css?v=20261127-pointer-all">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="flow-player.css">
+<link rel="stylesheet" href="midnight-refinements.css">
+<link rel="stylesheet" href="glass-refinements.css">
+<link rel="stylesheet" href="interactions.css">
+<link rel="stylesheet" href="flow-library.css?v=20261130-shortcut-feather">
+<link rel="stylesheet" href="flow-capsule.css?v=20261130-flow-blur">
+</head>
+<body>
+  <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 6l-1.1-1.2a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M6.5 8.5a7 7 0 0 1 2-2m7 11a7 7 0 0 0 2-2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7ZM19 5v14"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m19 5-10 7 10 7ZM5 5v14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4 0 8 12 12 12h3M3 18h3c2 0 4-3 6-6m3-5c1-1 2-1 3-1h3m-3-3 3 3-3 3m0 6 3 3-3 3"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14-3v5a2 2 0 0 1-2 2H3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 2M18 17a7 7 0 0 1-12 1l-2-2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01" stroke-width="3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  </defs></svg>
+  <div class="ambient" aria-hidden="true"><div class="color-cloud cloud-a"></div><div class="color-cloud cloud-b"></div><div class="color-cloud cloud-c"></div><div class="ambient-shade"></div></div>
+  <aside class="sidebar" aria-label="主导航">
+    <a href="#home" class="brand" aria-label="夜航音乐首页"><svg class="icon"><use href="#i-wave"/></svg><span>夜航</span></a>
+    <div class="sidebar-nav">
+      <a href="#home" data-nav="home"><svg class="icon"><use href="#i-home"/></svg><span>曲库</span></a>
+      <a href="#favorites" data-nav="favorites"><svg class="icon"><use href="#i-heart"/></svg><span>收藏</span><span id="favorite-count" class="nav-count">0</span></a>
+      <a href="#recent" data-nav="recent"><svg class="icon"><use href="#i-clock"/></svg><span>最近播放</span></a>
+      <a href="#albums" data-nav="albums"><svg class="icon"><use href="#i-disc"/></svg><span>专辑</span></a>
+      <a href="#playlists" data-nav="playlists"><svg class="icon"><use href="#i-list"/></svg><span>我的歌单</span></a>
+    </div>
+    <div class="sidebar-foot"><span id="library-mode" class="library-label">正在读取曲库</span><span id="library-count">稍等一下，音乐马上到</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="search-field"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="搜索歌曲、歌手、专辑" aria-label="搜索歌曲、歌手或专辑" autocomplete="off"></div>
+      <div class="topbar-actions"><button id="library-sources" class="soft-button" type="button" aria-label="添加与切换远程曲库"><svg class="icon"><use href="#i-disc"/></svg><span>曲库来源</span></button><button id="upload-library" class="soft-button" type="button" aria-label="上传歌曲"><svg class="icon"><use href="#i-plus"/></svg><span>上传</span></button><input id="upload-song-file" type="file" accept=".mp3,.flac,.wav,.m4a,.aac,.ogg,.opus,.aiff,audio/*" hidden><span id="upload-status" role="status" aria-live="polite" class="sr-only"></span><button id="refresh-library" class="soft-button" type="button" aria-label="刷新曲库" aria-busy="false" disabled><svg class="icon"><use href="#i-refresh"/></svg><span>刷新曲库</span></button><button id="motion-button" class="soft-button" type="button" aria-label="背景动效" aria-pressed="true"><svg class="icon"><use href="#i-spark"/></svg><span>动效</span></button><button class="soft-button" type="button" data-listening="settings" aria-label="听歌偏好与睡眠定时"><svg class="icon"><use href="#i-sliders"/></svg><span>偏好</span></button><button class="soft-button sleep-status-chip" type="button" data-listening="settings" aria-label="查看睡眠定时" hidden></button></div>
+    </header>
+    <section id="library-tools" class="library-tools" aria-label="筛选与排序" hidden>
+      <label class="library-select"><span>范围</span><select id="filter-scope" aria-label="按收藏或最近播放筛选"><option value="all">全部歌曲</option><option value="favorites">已收藏</option><option value="recent">最近播放</option></select></label>
+      <label class="library-select"><span>歌手</span><select id="filter-artist" aria-label="按歌手筛选"><option value="">全部歌手</option></select></label>
+      <label class="library-select"><span>专辑</span><select id="filter-album" aria-label="按专辑筛选"><option value="">全部专辑</option></select></label>
+      <label class="library-select"><span>排序</span><select id="sort-tracks" aria-label="歌曲排序"><option value="default">默认顺序</option><option value="title-asc">歌名 · A 到 Z</option><option value="title-desc">歌名 · Z 到 A</option><option value="artist">按歌手</option><option value="album">按专辑</option><option value="duration-asc">时长 · 从短到长</option><option value="duration-desc">时长 · 从长到短</option><option value="favorites">收藏优先</option><option value="recent">最近播放优先</option><option value="added">本设备最近发现</option></select></label>
+      <div class="library-filter-summary"><span id="filter-count" role="status"></span><button id="reset-filters" class="text-link" type="button">清除筛选</button></div>
+    </section>
+    <main id="main-content"><div class="page-title"><h1>音乐库</h1></div><noscript>请启用浏览器的 JavaScript 来播放音乐。</noscript></main>
+  </div>
+  <section id="dock" class="dock" aria-label="音乐播放控制">
+    <div class="dock-controls"><button data-action="previous" class="icon-button" type="button" aria-label="上一首"><svg class="icon"><use href="#i-prev"/></svg></button><button data-action="toggle" class="icon-button play-main" type="button" aria-label="播放"><svg class="icon"><use href="#i-play"/></svg></button><button data-action="next" class="icon-button" type="button" aria-label="下一首"><svg class="icon"><use href="#i-next"/></svg></button></div>
+    <button id="dock-song" class="dock-song" type="button" aria-label="展开沉浸播放页" disabled><img class="dock-cover" src="assets/library-placeholder.svg" alt="音乐封面"><span><strong id="dock-title">正在读取曲库</strong><span id="dock-artist" class="song-meta">等一段喜欢的声音</span></span></button>
+    <div class="dock-progress"><div class="seek-shell"><input class="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放进度" disabled><output class="seek-preview" aria-hidden="true" hidden></output></div><div class="time-row"><span class="elapsed">0:00</span><span class="duration">0:00</span></div></div>
+    <div class="dock-extras"><button data-action="favorite" class="icon-button favorite-action" type="button" aria-label="收藏当前歌曲" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button><button data-action="queue" class="icon-button" type="button" aria-label="播放列表" aria-expanded="false"><svg class="icon"><use href="#i-list"/></svg></button><div class="volume-group"><button data-action="mute" class="icon-button" type="button" aria-label="静音"><svg class="icon"><use href="#i-volume"/></svg></button><input id="volume" type="range" min="0" max="1" step="0.01" value="0.65" aria-label="音量"></div></div>
+  </section>
+  <section id="immersive" data-player-layout="wide" class="immersive" aria-label="沉浸播放页，按 Escape 退出" tabindex="-1" hidden>
+    <div class="immersive-backdrop" aria-hidden="true"><div class="ambient"><div class="color-cloud cloud-a"></div><div class="color-cloud cloud-b"></div><div class="color-cloud cloud-c"></div><div class="ambient-shade"></div></div><div class="immersive-art"></div><div class="immersive-art"></div><div class="immersive-vignette"></div></div>
+    <canvas id="meteor-canvas" class="meteor-canvas" aria-hidden="true"></canvas>
+    <header class="immersive-top"><button id="close-player" class="soft-button" type="button"><svg class="icon"><use href="#i-down"/></svg><span>收起</span></button><span class="now-label">正在播放</span><div class="immersive-actions"><button id="focus-mode" class="soft-button" type="button" aria-pressed="false"><svg class="icon"><use href="#i-spark"/></svg><span>沉浸</span></button><button class="icon-button" data-listening="settings" type="button" aria-label="听歌偏好与睡眠定时"><svg class="icon"><use href="#i-sliders"/></svg></button><button class="icon-button" data-listening="add-current" type="button" aria-label="将当前歌曲加入歌单"><svg class="icon"><use href="#i-plus"/></svg></button><button id="phone-clock-toggle" class="icon-button" type="button" aria-label="打开时钟播放界面" aria-pressed="false"><svg class="icon"><use href="#i-clock"/></svg></button><button id="fullscreen-player" class="icon-button" type="button" aria-label="进入全屏" aria-pressed="false"><svg class="icon"><use href="#i-expand"/></svg></button><button class="icon-button" data-action="queue" type="button" aria-label="播放队列" aria-expanded="false"><svg class="icon"><use href="#i-list"/></svg></button></div></header>
+    <div class="immersive-grid">
+      <div class="album-stage"><div class="album-halo" aria-hidden="true"></div><div class="vinyl-disc" aria-hidden="true"></div><img id="big-cover" class="big-cover" src="assets/library-placeholder.svg" alt="音乐封面"><div class="track-heading"><div><h2 id="player-title">暂无歌曲</h2><p id="player-artist"></p></div><button class="icon-button favorite-action" data-action="favorite" type="button" aria-label="收藏当前歌曲" aria-pressed="false"><svg class="icon"><use href="#i-heart"/></svg></button></div>
+        <div class="player-seek"><div class="seek-shell"><input class="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放进度" disabled><output class="seek-preview" aria-hidden="true" hidden></output></div><div class="time-row"><span class="elapsed">0:00</span><span id="track-format" class="demo-badge"></span><span class="duration">0:00</span></div></div>
+        <div class="full-controls"><button data-action="shuffle" class="icon-button" type="button" aria-label="随机播放" aria-pressed="false"><svg class="icon"><use href="#i-shuffle"/></svg></button><button data-action="previous" class="icon-button" type="button" aria-label="上一首"><svg class="icon"><use href="#i-prev"/></svg></button><button data-action="toggle" class="icon-button big-play" type="button" aria-label="播放"><svg class="icon"><use href="#i-play"/></svg></button><button data-action="next" class="icon-button" type="button" aria-label="下一首"><svg class="icon"><use href="#i-next"/></svg></button><button data-action="repeat" class="icon-button" type="button" aria-label="列表循环" aria-pressed="true"><svg class="icon"><use href="#i-repeat"/></svg></button></div>
+      </div>
+      <div class="lyric-stage"><div class="lyric-caption"><span id="lyric-kind">歌词</span><span id="lyric-source">暂未找到歌词</span></div><div id="lyric-window" class="lyric-window"><div id="lyric-list" class="lyric-list"></div></div><div id="instrumental-view" class="instrumental-view" hidden><div class="instrumental-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p id="instrumental-album" class="instrumental-album"></p></div><div class="energy-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    </div>
+    <section id="phone-clock-screen" class="phone-clock-screen" aria-label="时钟播放界面" hidden>
+      <button id="phone-clock-exit" class="phone-clock-exit" type="button"><svg class="icon"><use href="#i-down"/></svg><span>返回播放器</span></button>
+      <time id="phone-clock-time" class="phone-clock-time"><span id="phone-clock-main">--:--</span><small id="phone-clock-seconds">--</small></time>
+      <div class="phone-clock-song"><img id="phone-clock-cover" src="assets/library-placeholder.svg" alt=""><span><strong id="phone-clock-title">NightWave</strong><span id="phone-clock-artist">正在播放</span></span></div>
+      <div class="phone-clock-controls"><button class="icon-button" data-action="previous" type="button" aria-label="上一首"><svg class="icon"><use href="#i-prev"/></svg></button><button class="icon-button phone-clock-play" data-action="toggle" type="button" aria-label="播放"><svg class="icon"><use href="#i-play"/></svg></button><button class="icon-button" data-action="next" type="button" aria-label="下一首"><svg class="icon"><use href="#i-next"/></svg></button></div>
+      <button id="phone-clock-lyrics" class="phone-clock-lyrics" type="button">查看歌词 <svg class="icon"><use href="#i-up"/></svg></button>
+    </section>
+  </section>
+  <dialog id="queue-dialog" class="queue-dialog"><div class="queue-header"><div><h2>播放队列</h2><p id="queue-count">0 首歌曲</p></div><button id="close-queue" class="icon-button" type="button" aria-label="关闭播放队列"><svg class="icon"><use href="#i-close"/></svg></button></div><p class="queue-hint">按住左侧拖动排序，也可以用上下移动按钮。</p><button type="button" class="soft-button" data-queue-clear>清空待播</button><div id="queue-content"></div><p id="queue-announcement" class="sr-only" role="status" aria-live="polite"></p></dialog>
+  <dialog id="listening-dialog" class="listening-dialog" aria-labelledby="listening-title">
+    <header class="panel-header"><div><span class="panel-eyebrow">让夜晚合你的心意</span><h2 id="listening-title">听歌偏好</h2></div><button class="icon-button" type="button" data-listening="close-settings" aria-label="关闭听歌偏好"><svg class="icon"><use href="#i-close"/></svg></button></header>
+    <section class="preference-section"><h3>歌词与字体</h3><label class="preference-select"><span>歌词版式</span><select id="lyric-layout"><option value="focus">逐词聚焦 · 图一</option><option value="flow">舒展流动 · 图二</option></select></label><label class="preference-toggle"><span><strong>逐词放大</strong><small>让唱到的词醒目放大，关闭后只保留整行歌词强调。</small></span><input id="lyric-word-highlight" type="checkbox" checked></label><label class="preference-toggle"><span><strong>歌词句进度线</strong><small>显示当前歌词句下方的流动进度；歌曲总进度条不受影响。</small></span><input id="lyric-progress-enabled" type="checkbox" checked></label><label class="preference-range"><span>同步微调 <output id="lyric-offset-value">0 秒</output></span><input id="lyric-offset" type="range" min="-5" max="5" step="0.1" value="0" aria-label="歌词同步提前或延后"></label><p class="preference-note">正值让歌词提前，负值让歌词延后；按 0.1 秒调整，适用于整首歌。设置保存在当前设备。</p><label class="preference-range"><span>当前歌曲微调 <output id="track-lyric-offset-value">0 秒</output></span><input id="track-lyric-offset" type="range" min="-5" max="5" step="0.1" value="0" aria-label="当前歌曲歌词同步微调"></label><p class="preference-note">仅对当前歌曲生效，与全局同步微调叠加；会随设置文件导出。</p><label class="preference-select"><span>歌词语言</span><select id="lyric-language"><option value="both">原文与译文</option><option value="original">仅原文</option><option value="translation">仅译文</option></select></label><label class="preference-range"><span>歌词大小 <output id="lyric-size-value">100%</output></span><input id="lyric-size" type="range" min="80" max="150" step="5" value="100"></label><label class="preference-select"><span>歌词字重</span><select id="lyric-weight"><option value="400">轻一点</option><option value="500" selected>适中</option><option value="600">稍厚</option><option value="700">醒目</option></select></label><label class="preference-select"><span>全站字体</span><select id="device-font"><option value="system">系统默认</option><option value="ubuntu">Ubuntu + 中文黑体</option><option value="sans">清晰黑体</option><option value="serif">温柔宋体</option><option value="kai">手写楷体</option><option value="rounded">柔和圆体</option><option value="mono">等宽字体</option></select></label><p class="preference-note">Ubuntu 英文字体随站点离线提供；中文自动回退到 Noto Sans CJK、微软雅黑或苹方等黑体。</p><p class="font-preview">NightWave · 风穿过窗台，今晚慢一点。</p></section>
+    <section class="preference-section"><h3>播放页外观</h3>
+      <label class="preference-select"><span>宽屏播放器布局</span><select id="player-layout"><option value="wide">宽屏分栏</option><option value="classic">封面纵排</option></select></label><p class="preference-note">仅对宽屏播放器生效；手机保持触控适配布局。左右分栏：封面在左、标题和歌词在右，播放控制位于底部。封面纵排：封面、曲目信息和控制放在左栏，歌词在右侧。选择会保存在当前设备。</p><label class="preference-select"><span>一键风格</span><select id="appearance-preset"><option value="custom">自定义</option><option value="record">唱片室</option><option value="lyrics">歌词沉浸</option><option value="night">深夜陪伴</option><option value="economy">省电模式</option><option value="default">恢复外观默认</option></select></label>
+      <label class="preference-select"><span>时间与格式样式</span><select id="time-style"><option value="classic">经典 · 时间与格式</option><option value="badge">唱片 · 格式徽章</option><option value="minimal">简洁 · 只显示时间</option></select></label>
+      <label class="preference-select"><span>背景主题</span><select id="appearance-theme"><option value="album">跟随专辑</option><option value="night">深夜蓝</option><option value="aurora">极光绿</option><option value="sunset">落日紫</option><option value="mono">黑白简约</option></select></label>
+      <label class="preference-select"><span>歌词对齐</span><select id="appearance-align"><option value="cover">对齐封面中心</option><option value="middle">整块内容居中</option></select></label>
+      <label class="preference-range"><span>封面大小 <output id="cover-size-value">100%</output></span><input id="cover-size" type="range" min="75" max="115" step="5" value="100"></label>
+      <label class="preference-range"><span>左右间距 <output id="column-gap-value">100%</output></span><input id="column-gap" type="range" min="60" max="140" step="5" value="100"></label>
+      <label class="preference-range"><span>歌词上下微调 <output id="lyric-position-value">0 px</output></span><input id="lyric-position" type="range" min="-100" max="100" step="5" value="0"></label>
+      <p class="preference-note">设置保存在当前浏览器；手机界面自动使用竖排布局。</p>
+      <div class="appearance-transfer"><button type="button" class="soft-button" id="export-preferences">导出设置</button><button type="button" class="soft-button" id="import-preferences">导入设置</button><input id="preferences-file" type="file" accept="application/json,.json" hidden></div><p class="preference-note">导出外观和歌词偏好，传到另一台设备后可导入；不包含歌曲、收藏或歌单。</p>
+    </section>
+    <section class="preference-section"><h3>氛围</h3><label class="preference-range"><span>氛围强度 <output id="atmosphere-value">75%</output></span><input id="atmosphere-intensity" type="range" min="0" max="100" step="5" value="75"></label><label class="preference-toggle"><span><strong>音频可视化</strong><small>关闭跟随音乐跳动的频谱和律动条。</small></span><input id="visualizer-enabled" type="checkbox" checked></label><p class="preference-note">调节背景光晕、流星和进度条光尾。设为 0 时，只留下清晰的播放界面。</p></section>
+    <section class="preference-section sleep-section"><div class="sleep-heading"><h3>睡眠定时</h3><span id="sleep-status" role="status">未设置</span></div><form id="sleep-form"><div class="sleep-presets"><button type="button" data-sleep-minutes="15">15 分钟</button><button type="button" data-sleep-minutes="30">30 分钟</button><button type="button" data-sleep-minutes="60">60 分钟</button></div><div class="sleep-fields"><label><span>多久后暂停</span><span class="number-field"><input id="sleep-minutes" type="number" min="1" max="180" step="1" value="30" required><span>分钟</span></span></label><label><span>最后渐弱</span><select id="sleep-fade"><option value="5">5 秒</option><option value="15">15 秒</option><option value="30" selected>30 秒</option><option value="60">60 秒</option></select></label></div><div class="sleep-actions"><button class="soft-button primary-button" type="submit" id="start-sleep">开始定时</button><button class="soft-button" type="button" data-listening="cancel-sleep" id="cancel-sleep" hidden>取消定时</button></div></form><p class="preference-note">定时只管当前设备。后台暂停的时机取决于浏览器是否继续运行；重新回到页面时会校准。部分手机浏览器仅支持到点暂停。</p></section>
+  </dialog>
+  <dialog id="playlist-editor" class="playlist-editor listening-dialog" aria-labelledby="playlist-editor-title"><header class="panel-header"><h2 id="playlist-editor-title">新建歌单</h2><button class="icon-button" type="button" data-listening="close-editor" aria-label="关闭歌单编辑"><svg class="icon"><use href="#i-close"/></svg></button></header><form id="playlist-form"><label class="playlist-name-label">歌单名称<input id="playlist-name" type="text" maxlength="80" required placeholder="给这段声音起个名字" autocomplete="off"></label><p id="playlist-editor-note" class="preference-note"></p><p id="playlist-editor-error" class="form-error" role="alert" hidden></p><button id="save-playlist" class="soft-button primary-button" type="submit">保存</button></form></dialog>
+  <dialog id="playlist-picker" class="playlist-picker listening-dialog" aria-labelledby="playlist-picker-title"><header class="panel-header"><div><h2 id="playlist-picker-title">加入歌单</h2><p id="playlist-picker-song" class="song-meta"></p></div><button class="icon-button" type="button" data-listening="close-picker" aria-label="关闭歌单选择"><svg class="icon"><use href="#i-close"/></svg></button></header><div id="playlist-picker-content"></div><button class="soft-button" type="button" data-listening="create-from-picker"><svg class="icon"><use href="#i-plus"/></svg>新建歌单</button></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <audio id="audio" preload="metadata"></audio>
+<script src="themes.js?v=20261130-flow-blur"></script>
+</body>
+</html>

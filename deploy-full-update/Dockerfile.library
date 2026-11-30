@@ -1,0 +1,9 @@
+ARG BASE_LIBRARY
+FROM ${BASE_LIBRARY}
+USER root
+COPY server/requirements-remote.txt /app/requirements-remote.txt
+COPY wheels/ /wheels/
+RUN pip install --no-index --find-links=/wheels --no-cache-dir --disable-pip-version-check -r /app/requirements-remote.txt
+COPY server/ /app/
+RUN rm -f /app/metadata_scraper.py && rm -rf /app/__pycache__ && find /app -maxdepth 1 -type f -exec chmod 644 {} \;
+USER 1000:1001

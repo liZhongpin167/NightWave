@@ -1,0 +1,8 @@
+ARG BASE_WEB
+FROM ${BASE_WEB}
+USER root
+COPY site/ /usr/share/nginx/html/
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+RUN find /usr/share/nginx/html -type d -exec chmod 755 {} \; \
+    && find /usr/share/nginx/html -type f -exec chmod 644 {} \; \
+    && chmod 644 /etc/nginx/conf.d/default.conf

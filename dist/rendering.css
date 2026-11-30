@@ -1,0 +1,404 @@
+/* Pre-softened colour fields and artwork keep the atmosphere without live full-screen blur. */
+.color-cloud{filter:none;border-radius:0;background-color:transparent;background-image:radial-gradient(ellipse, currentColor 0%,color-mix(in srgb,currentColor 90%,transparent) 38%,color-mix(in srgb,currentColor 40%,transparent) 66%,transparent 76%);transition:color 1.8s ease}
+.cloud-a{color:var(--c1)}.cloud-b{color:var(--c2)}.cloud-c{color:var(--c3)}
+.player-open> .ambient{visibility:hidden}.player-open> .ambient .color-cloud{animation-play-state:paused}
+.immersive{background:var(--base);-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate}
+.immersive:fullscreen,.immersive:-webkit-full-screen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--base)}
+.immersive::backdrop{background:var(--base)}
+.immersive-top,.player-seek,.full-controls{transition:opacity .24s ease,visibility .24s ease}
+.immersive.focus-idle .immersive-top,.immersive.focus-idle .player-seek,.immersive.focus-idle .full-controls{opacity:0;visibility:hidden;pointer-events:none}
+.immersive-backdrop{position:absolute;inset:0;z-index:0;background:var(--base)}
+.immersive-backdrop .ambient{position:absolute;z-index:0;visibility:visible}
+.immersive-art{z-index:1;inset:-8%;filter:none;transform:scale(1.05);will-change:auto}
+.immersive-vignette{z-index:2}
+.meteor-canvas{position:absolute;z-index:1}
+.immersive-grid{z-index:2}
+.dock::before{inset:0;background-image:var(--ambient-art-url,none);filter:none}
+.album-stage{isolation:isolate}
+.album-halo{background-image:var(--ambient-art-url,none);filter:none;will-change:auto;mask-image:radial-gradient(ellipse,#000 20%,transparent 72%);transition:transform .12s ease,opacity .12s ease}
+/* A small translated surface avoids repainting a viewport-sized blend layer on every mouse move. */
+body::after{display:none!important}
+.pointer-glow{display:none;position:fixed;left:0;top:0;width:460px;height:460px;border-radius:50%;z-index:80;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%);opacity:.72;transform:translate(-600px,-600px)}
+@media(hover:hover) and (pointer:fine){.pointer-glow{display:block}.player-open> .pointer-glow{display:none}}
+.motion-off .pointer-glow,.visuals-hidden .pointer-glow{display:none}
+button.nw-click-flash::after{display:none}
+.button-glow{position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:radial-gradient(170px circle at var(--click-x,50%) var(--click-y,50%),color-mix(in srgb,var(--accent) 48%,transparent),transparent 72%)}
+.visuals-hidden .color-cloud{animation-play-state:paused!important}
+/* Native fullscreen is one opaque scene. No backdrop sampling or backdrop-sized blend surfaces. */
+.immersive:fullscreen .immersive-top,.immersive:fullscreen .full-controls{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Keep seek controls on the native range track so value and thumb share one timeline. */
+@media(max-width:600px) and (pointer:coarse){.immersive-art{inset:-5%;filter:none}.pointer-glow{display:none}}
+@media(prefers-reduced-motion:reduce){.pointer-glow{display:none}.album-halo{transition:none}}
+
+/* Album cards open their track listing; playback starts from the album detail page. */
+.album-card-meta{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-width:0;padding:12px 0 0;background:none;text-align:left}
+.album-card-meta strong{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1rem;font-weight:600}
+.album-card-meta span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.8125rem}
+.album-open-hint{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(20,18,29,.72);color:var(--text);font-size:.8125rem;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease;backdrop-filter:blur(10px)}
+.album-open-hint .icon{width:17px;height:17px}
+.album-cover-button:hover .album-open-hint,.album-cover-button:focus-visible .album-open-hint{opacity:1;transform:none}
+.album-detail-back{display:inline-flex;align-items:center;gap:9px;margin:0 0 24px;padding:9px 13px;border:1px solid var(--edge);border-radius:999px;background:rgba(236,225,255,.05);color:var(--muted);font-size:.875rem}
+.album-detail-back:hover{background:rgba(236,225,255,.1);color:var(--text)}
+.album-detail-hero{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);align-items:end;gap:clamp(28px,5vw,72px);margin-bottom:45px}
+/* Override the image's HTML height attribute so its square ratio follows the grid width. */
+.album-detail-cover{display:block;width:100%;height:auto;min-width:0;max-width:100%;aspect-ratio:1 / 1;object-fit:contain;align-self:start;background:rgba(8,8,15,.2);border-radius:22px;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+.album-detail-info{min-width:0;padding-bottom:12px}
+.album-detail-eyebrow{margin-bottom:8px;color:var(--muted);font-size:.875rem;letter-spacing:.12em;text-transform:uppercase}
+.album-detail-info h1{font-size:clamp(2rem,5vw,4rem);font-weight:600;line-height:1.12;overflow-wrap:anywhere}
+.album-detail-artist{margin-top:12px;color:var(--muted);font-size:1.125rem}
+.album-detail-count{margin:10px 0 22px;color:var(--muted);font-size:.875rem}
+.album-play-all{background:rgba(239,230,255,.12)}
+.album-detail-tracks{margin-bottom:35px}
+.album-detail-tracks .section-header{margin-bottom:10px}
+.album-detail .album-column-placeholder{visibility:hidden}
+@media(max-width:600px){
+  .album-open-hint{right:7px;bottom:7px;padding:7px;border-radius:50%;opacity:1;transform:none}
+  .album-open-hint .icon{width:17px;height:17px}
+  .album-open-hint{font-size:0}
+  .album-card-meta{padding-top:9px;gap:2px}
+  .album-card-meta strong{font-size:.875rem}
+  .album-card-meta span{font-size:.75rem}
+  .album-detail-back{margin-bottom:18px}
+  .album-detail-hero{grid-template-columns:minmax(105px,38%) minmax(0,1fr);align-items:center;gap:17px;margin-bottom:28px}
+  .album-detail-cover{border-radius:13px}
+  .album-detail-info{padding-bottom:0}
+  .album-detail-eyebrow{margin-bottom:4px;font-size:.75rem}
+  .album-detail-info h1{font-size:clamp(1.35rem,6vw,2rem)}
+  .album-detail-artist{margin-top:6px;font-size:.875rem}
+  .album-detail-count{margin:5px 0 12px;font-size:.75rem}
+  .album-play-all{min-height:38px;padding:7px 11px}
+}
+
+/* A quiet, cover-tinted atmosphere follows the current track inside the queue. */
+.queue-dialog{isolation:isolate;overflow:hidden;border-color:color-mix(in srgb,var(--accent) 24%,var(--edge));background:linear-gradient(145deg,color-mix(in srgb,var(--c1) 26%,rgba(26,23,40,.96)),color-mix(in srgb,var(--c2) 20%,rgba(26,23,40,.96)) 48%,rgba(20,19,32,.96));box-shadow:-15px 0 55px rgba(0,0,0,.28),inset 1px 0 0 rgba(255,255,255,.07)}
+.queue-dialog::before,.queue-dialog::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none}
+.queue-dialog::before{inset:-7%;background-image:var(--ambient-art-url,var(--cover-url));background-position:center;background-size:cover;opacity:.2;filter:blur(15px) saturate(1.14);transform:scale(1.08);animation:queue-art-drift 26s ease-in-out infinite alternate}
+.queue-dialog::after{background:radial-gradient(ellipse at 12% 4%,color-mix(in srgb,var(--c1) 38%,transparent),transparent 53%),radial-gradient(ellipse at 92% 78%,color-mix(in srgb,var(--c2) 30%,transparent),transparent 56%),linear-gradient(130deg,rgba(255,255,255,.035),transparent 43%,rgba(255,255,255,.025));background-size:150% 150%;opacity:.62;animation:queue-light-drift 19s ease-in-out infinite alternate}
+.queue-dialog>:not(#queue-announcement){position:relative;z-index:1}
+.queue-dialog>#queue-announcement{z-index:1}
+.queue-dialog #queue-content{overflow-x:hidden}
+.queue-track.queue-enter{animation:queue-row-in .36s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--queue-entry,0)*18ms)}
+.queue-track.active{background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 15%,rgba(255,255,255,.035)),rgba(255,255,255,.025));box-shadow:inset 0 0 22px color-mix(in srgb,var(--accent) 9%,transparent),0 0 20px color-mix(in srgb,var(--c1) 12%,transparent);animation:queue-current-breathe 4.2s ease-in-out infinite}
+.queue-track.active.queue-enter{animation:queue-row-in .36s cubic-bezier(.2,.8,.2,1) both,queue-current-breathe 4.2s ease-in-out infinite}
+.queue-track.active .queue-select img{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 34%,transparent),0 0 18px color-mix(in srgb,var(--accent) 28%,transparent);transition:box-shadow .35s ease,transform .35s ease}
+.queue-track.active .queue-select:hover img{transform:scale(1.045)}
+.queue-moves button{transition:background .2s ease,color .2s ease,transform .2s ease}
+.queue-moves button:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--text)}
+@keyframes queue-art-drift{from{transform:translate3d(-1.2%,.6%,0) scale(1.08)}to{transform:translate3d(1.2%,-.8%,0) scale(1.12)}}
+@keyframes queue-light-drift{from{opacity:.48;transform:translate3d(-1%,0,0)}to{opacity:.72;transform:translate3d(1%,0,0)}}
+@keyframes queue-row-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes queue-current-breathe{0%,100%{box-shadow:inset 0 0 18px color-mix(in srgb,var(--accent) 7%,transparent),0 0 10px color-mix(in srgb,var(--c1) 8%,transparent)}50%{box-shadow:inset 0 0 24px color-mix(in srgb,var(--accent) 12%,transparent),0 0 18px color-mix(in srgb,var(--c1) 15%,transparent)}}
+
+.album-detail-cover{animation:album-cover-arrive .72s cubic-bezier(.18,.78,.24,1) both}
+.album-detail-info{animation:album-info-arrive .62s cubic-bezier(.18,.78,.24,1) .08s both}
+.album-detail-tracks .album-row-enter{animation:album-row-arrive .34s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--row-entry,0)*22ms)}
+.album-card-meta{transition:color .2s ease,transform .24s ease}
+.album-card:hover .album-card-meta{transform:translateY(-2px)}
+@keyframes album-cover-arrive{from{opacity:0;transform:translateY(16px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes album-info-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes album-row-arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  .queue-dialog::before,.queue-dialog::after,.queue-track,.album-detail-cover,.album-detail-info,.album-detail-tracks .track-row{animation:none!important;transition:none!important}
+}
+
+/* Reserve the enlarged word's actual width, including long English words and CJK segments.
+   Only its ink scales; adjacent words and following rows keep their layout throughout the beat. */
+#immersive{--word-scale:1.22}
+#immersive[data-lyric-layout="flow"]{--word-scale:1.07}
+#immersive[data-word-highlight="false"]{--word-scale:1}
+#immersive .lyric-token{display:inline-grid;vertical-align:baseline;padding:0;margin-inline:.045em;letter-spacing:.02em;transform:none!important;transition:color .18s ease,text-shadow .22s ease}
+.lyric-token::after{content:attr(data-word-text);grid-area:1/1;visibility:hidden;white-space:pre;font-size:calc(1em*var(--word-scale));letter-spacing:.02em;height:0;line-height:0;pointer-events:none}
+.lyric-token-ink{grid-area:1/1;justify-self:center;transform-origin:center 65%;transition:transform .22s cubic-bezier(.16,1,.3,1)}
+#immersive .lyric-token.is-current .lyric-token-ink{transform:scale(var(--word-scale))}
+#immersive .lyric-line .lyric-text{line-height:1.86;word-spacing:.12em}
+#immersive .lyric-line.paired-origin .lyric-text,#immersive .lyric-line.paired-translation .lyric-text{line-height:1.8;transform:none}
+#immersive[data-lyric-layout] .lyric-line.paired-translation{font-size:calc(clamp(1.1rem,1.8vw,1.65rem)*var(--lyric-scale))}
+#immersive[data-lyric-layout="focus"] .lyric-line{padding-block:27px}
+#immersive[data-lyric-layout="flow"] .lyric-line{padding-block:22px}
+#immersive .lyric-line.paired-origin{padding-top:28px;padding-bottom:10px}
+#immersive .lyric-line.paired-translation{padding-top:10px;padding-bottom:28px}
+#immersive .lyric-progress{margin-top:30px!important}
+#immersive .lyric-list{top:0}
+#immersive .lyric-window{min-height:var(--active-lyric-height,0px);mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+#immersive .lyric-line.paired-origin .lyric-progress{display:none}
+#immersive .lyric-line.paired-translation .lyric-progress{display:block}
+@media(max-width:600px){
+  .full-controls{width:auto;gap:8px}
+  #immersive .lyric-line .lyric-text{line-height:1.8;word-spacing:.08em}
+  #immersive[data-lyric-layout="focus"] .lyric-line{padding-block:22px}
+  #immersive[data-lyric-layout="flow"] .lyric-line{padding-block:18px}
+  #immersive .lyric-line.paired-origin{padding-top:22px;padding-bottom:9px}
+  #immersive .lyric-line.paired-translation{padding-top:9px;padding-bottom:22px}
+  #immersive .lyric-progress{margin-top:23px!important}
+}
+@media(prefers-reduced-motion:reduce){#immersive{--word-scale:1}.lyric-token-ink{transition:none;transform:none!important}}
+
+/* Listening page appearance: transforms only affect the cover, never hit targets. */
+#immersive[data-theme="night"]{--c1:#263a78;--c2:#221c52;--c3:#164357;--accent:#b5caff}
+#immersive[data-theme="aurora"]{--c1:#145f58;--c2:#1e4157;--c3:#365c35;--accent:#a8ead2}
+#immersive[data-theme="sunset"]{--c1:#743155;--c2:#45295f;--c3:#8b4a32;--accent:#f1b9d4}
+#immersive[data-theme="mono"]{--c1:#333940;--c2:#24282e;--c3:#45484d;--accent:#e1e2e7}
+@media(min-width:851px){
+  #immersive .immersive-grid{gap:clamp(32px,calc(9vw * var(--column-gap,1)),196px)}
+  #immersive .big-cover{width:calc(100% * var(--cover-size,1));max-width:100%;margin-inline:auto}
+  #immersive .lyric-stage{position:relative;top:var(--lyric-position,0px)}
+  #immersive[data-align="cover"] .lyric-stage{top:calc(var(--lyric-position,0px) + var(--cover-align-offset,0px))}
+}
+
+.appearance-transfer{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(min-width:851px){.library-tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#immersive .lyric-line[hidden]{display:none!important}
+#immersive[data-lyric-language="original"] .lyric-line.paired-origin .lyric-progress{display:block}
+@media(max-width:600px){
+  #immersive .immersive-grid{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  #immersive .track-heading h2{overflow-wrap:anywhere}
+  #immersive .full-controls{max-width:min(400px,calc(100vw - 40px))}
+  #listening-dialog{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+}
+
+/* Keep the music visible while adjusting preferences. */
+#listening-dialog[open]{inset:16px 16px 16px auto;margin:0;width:min(410px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:rgba(24,24,34,.97);backdrop-filter:none;z-index:100}
+/* Listening preferences overlay the player; opening them must not reflow it. */
+#immersive[data-time-style="badge"] .player-seek .demo-badge{border:1px solid var(--edge);border-radius:6px;padding:2px 6px;background:rgba(255,255,255,.08)}
+#immersive[data-time-style="minimal"] .player-seek .demo-badge{visibility:hidden}
+@media(min-width:851px){#immersive .track-heading,#immersive .player-seek,#immersive .full-controls{width:min(100%,calc(100% * var(--cover-size,1)));margin-left:auto;margin-right:auto}}
+@media(max-width:600px){#listening-dialog[open]{inset:auto 8px 8px;width:calc(100vw - 16px);max-height:48dvh;margin:0;border-radius:20px;overflow-y:auto}}
+
+/* Compact phone player: keep the cover recognizable and give lyrics their own space. */
+@media(max-width:600px) and (pointer:coarse){
+  #immersive .immersive-grid{gap:12px;padding:8px max(18px,env(safe-area-inset-right,0px)) calc(86px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+  #immersive .immersive-top{min-height:54px;padding-bottom:9px}
+  #immersive .album-stage,#immersive .lyric-stage{width:100%;max-width:460px}
+  #immersive .big-cover{width:min(54vw,22dvh,205px);max-width:205px;border-radius:18px}
+  #immersive .vinyl-disc{display:none}
+  #immersive .track-heading{margin:11px 0 7px}
+  #immersive .track-heading h2{font-size:clamp(1.12rem,4.6vw,1.4rem);line-height:1.25;-webkit-line-clamp:1}
+  #immersive .track-heading p{font-size:.82rem}
+  #immersive .player-seek .time-row{margin-top:2px}
+  #immersive .lyric-caption{margin-bottom:2px}
+  #immersive[data-lyric-layout] .lyric-window{height:clamp(150px,calc(100dvh - 610px),230px);min-height:0}
+  #immersive .lyric-list{top:54px}
+  #immersive[data-lyric-layout="focus"] .lyric-window .lyric-line{min-height:76px;padding-block:10px}
+  #immersive[data-lyric-layout="flow"] .lyric-window .lyric-line{min-height:66px;padding-block:9px}
+  #immersive .lyric-line.paired-origin,#immersive .lyric-line.paired-translation{padding-block:7px}
+  #immersive .lyric-progress{margin-top:10px!important}
+  #immersive .full-controls{bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:5px 8px}
+  #immersive .full-controls .icon-button{width:44px;height:44px}
+  #immersive .full-controls .big-play{width:52px;height:52px}
+}
+@media(max-width:600px) and (pointer:coarse) and (max-height:760px){
+  #immersive .big-cover{width:min(48vw,19dvh,180px);max-width:180px}
+  #immersive .immersive-grid{gap:9px}
+  #immersive[data-lyric-layout] .lyric-window{height:clamp(140px,calc(100dvh - 560px),195px)}
+}
+
+/* Phone only: full-bleed artwork page with lyrics on the next vertical snap page. */
+@media(max-width:600px) and (pointer:coarse){
+  #upload-library[hidden]{display:none!important}
+  .topbar-actions #upload-library span{display:none}
+  .topbar-actions #upload-library{min-width:42px;padding-inline:10px}
+  #immersive .immersive-top{transition:opacity .24s ease,transform .24s ease}
+  #immersive.focus-mode .immersive-top{display:flex!important}
+  #immersive.focus-idle .immersive-top{opacity:0;transform:translateY(-12px);pointer-events:none}
+  #immersive{overflow:hidden;background:#08080b}
+  #immersive .immersive-art{filter:blur(32px) saturate(1.25) brightness(.68);transform:scale(1.14)}
+  #immersive .immersive-vignette{background:linear-gradient(180deg,rgba(5,5,8,.28),rgba(5,5,8,.16) 33%,rgba(5,5,8,.72) 68%,#08080b 100%)}
+  #immersive .immersive-top{position:absolute;inset:0 0 auto;z-index:5;min-height:68px;padding:calc(10px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(7,7,11,.5),transparent);border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #immersive .immersive-top #close-player{width:42px;height:42px;padding:8px;border:0;background:rgba(20,19,24,.32);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  #immersive .now-label{display:block;position:absolute;left:68px;right:68px;top:50%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;transform:translateY(-50%);color:rgba(255,255,255,.88);font-size:.9rem;letter-spacing:.02em}
+  #immersive .immersive-grid{position:absolute;inset:0;display:block;height:100%;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:none;padding:0;}
+  #immersive .immersive-grid::-webkit-scrollbar{display:none}
+  #immersive .album-stage,#immersive .lyric-stage{box-sizing:border-box;width:100%;max-width:none;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always}
+  #immersive .album-stage{display:flex;flex-direction:column;justify-content:flex-end;gap:0;padding:calc(72px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(116px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));}
+  #immersive .big-cover{position:absolute;z-index:0;inset:0 0 auto;width:100%;height:68dvh;max-width:none;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0 0 28px 28px;box-shadow:none;}
+  #immersive .album-stage::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,8,11,.02) 0%,rgba(8,8,11,.03) 31%,rgba(8,8,11,.52) 51%,rgba(8,8,11,.94) 72%,#08080b 100%)}
+  #immersive .album-halo,#immersive .vinyl-disc{display:none}
+  #immersive .track-heading,#immersive .player-seek{position:relative;z-index:2;width:100%;margin-left:0;margin-right:0}
+  #immersive .track-heading{margin-top:auto;margin-bottom:14px;align-items:flex-end}
+  #immersive .track-heading h2{font-size:clamp(1.45rem,6vw,2rem);line-height:1.2;-webkit-line-clamp:2}
+  #immersive .track-heading p{font-size:1rem;margin-top:6px}
+  #immersive .player-seek{margin-bottom:12px}
+  #immersive .full-controls{position:fixed;z-index:6;left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-width:460px;margin:0 auto;padding:7px 10px;border:1px solid rgba(255,255,255,.14);border-radius:26px;background:rgba(17,17,22,.58);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:0 12px 35px rgba(0,0,0,.28)}
+  #immersive .full-controls .icon-button{width:48px;height:48px}
+  #immersive .full-controls .big-play{width:58px;height:58px}
+  #immersive .lyric-stage{display:flex;flex-direction:column;justify-content:center;padding:calc(76px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(105px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));}
+  #immersive .lyric-caption{width:100%;margin:0 0 22px;gap:12px;font-size:.8rem}
+  #immersive[data-lyric-layout] .lyric-window{width:100%;height:min(58dvh,560px);min-height:260px;}
+  #immersive .lyric-list{top:0}
+  #immersive .lyric-line{font-size:calc(clamp(1.22rem,5vw,1.7rem)*var(--lyric-scale));text-align:left}
+  #immersive .energy-bars{margin-top:18px}
+}
+@media(max-width:600px) and (pointer:coarse) and (max-height:700px){
+  #immersive .big-cover{height:60dvh}
+  #immersive .album-stage{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+  #immersive .track-heading{margin-bottom:9px}
+  #immersive .full-controls{bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+  #immersive[data-lyric-layout] .lyric-window{height:54dvh;min-height:210px}
+}
+
+/* Mobile layouts use the browser's visible viewport, so artwork, lyrics and controls fit together. */
+#phone-clock-toggle{display:none}
+@media(max-width:600px) and (pointer:coarse){
+  #immersive{inset:0 0 auto;height:var(--nw-phone-height,100dvh);min-height:var(--nw-phone-height,100dvh);max-height:var(--nw-phone-height,100dvh)}
+  #immersive .immersive-grid{height:var(--nw-phone-height,100dvh);min-height:0;padding:0;scroll-snap-type:y mandatory;scroll-padding:0}
+  #immersive .album-stage,#immersive .lyric-stage{height:var(--nw-phone-height,100dvh);min-height:var(--nw-phone-height,100dvh);scroll-snap-align:start;scroll-snap-stop:always}
+  #immersive .album-stage{padding:calc(62px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(108px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px))}
+  #immersive .big-cover{height:clamp(190px,calc(var(--nw-phone-height,100dvh)*.57),560px);max-height:62%;border-radius:0 0 30px 30px}
+  #immersive .album-stage::after{background:linear-gradient(180deg,rgba(6,7,10,.04) 0%,rgba(6,7,10,.08) 35%,rgba(6,7,10,.64) 61%,rgba(6,7,10,.94) 78%,#08080b 100%)}
+  #immersive .track-heading{margin:0 0 14px;align-items:flex-end;gap:10px}
+  #immersive .track-heading h2{font-size:clamp(1.3rem,5.7vw,1.9rem);line-height:1.18;-webkit-line-clamp:2;overflow-wrap:anywhere}
+  #immersive .track-heading p{font-size:clamp(.88rem,3.7vw,1rem);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #immersive .player-seek{margin:0}
+  #immersive .player-seek .time-row{margin-top:4px}
+  #immersive .full-controls{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px 8px}
+  #immersive .full-controls .icon-button{width:clamp(42px,12vw,50px);height:46px}
+  #immersive .full-controls .big-play{width:56px;height:56px}
+  #immersive .lyric-stage{padding:calc(64px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(98px + env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px));justify-content:center}
+  #immersive .lyric-caption{margin:0 0 14px;font-size:.75rem}
+  #immersive[data-lyric-layout] .lyric-window{height:clamp(210px,calc(var(--nw-phone-height,100dvh)*.43),470px);min-height:0}
+  #immersive .lyric-list{top:0}
+  #immersive .lyric-line,#immersive .lyric-line.paired-origin,#immersive .lyric-line.paired-translation{font-size:calc(clamp(1.2rem,5vw,1.65rem)*var(--lyric-scale));line-height:1.55;overflow-wrap:anywhere}
+  #immersive .lyric-line.active{color:#fff;text-shadow:0 0 24px color-mix(in srgb,var(--accent) 50%,transparent)}
+  #immersive .lyric-line.active .lyric-text{color:#fff}
+  #immersive .lyric-line:not(.active){text-shadow:none}
+  #phone-clock-toggle{display:inline-flex}
+}
+
+/* Landscape phones get the split artwork and lyric canvas from the reference. */
+@media(max-width:900px) and (orientation:landscape) and (pointer:coarse){
+  #immersive{inset:0 0 auto;height:var(--nw-phone-height,100dvh);min-height:var(--nw-phone-height,100dvh);max-height:var(--nw-phone-height,100dvh)}
+  #immersive .immersive-top{position:absolute;inset:0 0 auto;min-height:48px;padding:4px 16px;background:linear-gradient(180deg,rgba(7,7,11,.66),transparent);z-index:5}
+  #immersive .immersive-actions{gap:4px}
+  #immersive .immersive-actions .icon-button{width:38px;height:38px}
+  #immersive .immersive-grid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:minmax(0,1fr);gap:clamp(14px,3vw,30px);height:var(--nw-phone-height,100dvh);min-height:0;overflow:hidden;scroll-snap-type:none;padding:48px max(20px,env(safe-area-inset-right,0px)) calc(65px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+  #immersive .album-stage,#immersive .lyric-stage{width:auto;max-width:none;height:100%;min-height:0;padding:0;scroll-snap-align:none}
+  #immersive .album-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  #immersive .big-cover{position:relative;inset:auto;flex:0 1 auto;width:min(100%,calc(var(--nw-phone-height,100dvh)*.48),270px);height:auto;max-height:none;aspect-ratio:1;object-fit:cover;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,.34)}
+  #immersive .album-stage::after{display:none}
+  #immersive .track-heading{width:100%;margin:9px 0 4px;align-items:center}
+  #immersive .track-heading h2{font-size:clamp(.95rem,2.6vw,1.25rem);line-height:1.2;-webkit-line-clamp:1}
+  #immersive .track-heading p{margin-top:2px;font-size:.76rem}
+  #immersive .track-heading .favorite-action{width:38px;height:38px}
+  #immersive .player-seek{width:100%;margin:0}
+  #immersive .player-seek .seek-shell{height:18px}
+  #immersive .player-seek .time-row{margin-top:0;font-size:.72rem}
+  #immersive .lyric-stage{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  #immersive .lyric-caption{margin:0 0 8px;font-size:.7rem}
+  #immersive[data-lyric-layout] .lyric-window{height:min(calc(var(--nw-phone-height,100dvh)*.58),310px);min-height:0}
+  #immersive .lyric-line,#immersive .lyric-line.paired-origin,#immersive .lyric-line.paired-translation{font-size:calc(clamp(1rem,2.7vw,1.4rem)*var(--lyric-scale));line-height:1.5}
+  #immersive .energy-bars{display:none}
+  #immersive .full-controls{position:fixed;z-index:6;left:50%;right:auto;bottom:calc(7px + env(safe-area-inset-bottom,0px));width:min(370px,calc(100vw - 36px));transform:translateX(-50%);margin:0;padding:3px 8px;border-radius:20px}
+  #immersive .full-controls .icon-button{width:42px;height:42px}
+  #immersive .full-controls .big-play{width:48px;height:48px}
+}
+
+@media(max-width:900px) and (max-height:350px) and (orientation:landscape) and (pointer:coarse){
+  #immersive .immersive-top{min-height:42px;padding-block:2px}
+  #immersive .immersive-grid{padding-top:43px;padding-bottom:calc(62px + env(safe-area-inset-bottom,0px));gap:12px}
+  #immersive .big-cover{width:min(100%,calc(var(--nw-phone-height,100dvh)*.35),190px);border-radius:15px}
+  #immersive .track-heading{margin:5px 0 1px}
+  #immersive .track-heading h2{font-size:.9rem}
+  #immersive .track-heading p{font-size:.7rem}
+  #immersive[data-lyric-layout] .lyric-window{height:min(calc(var(--nw-phone-height,100dvh)*.5),180px)}
+  #immersive .full-controls{bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+}
+
+/* Optional always-visible clock player, inspired by the minimal reference screen. */
+@media(max-width:900px) and (pointer:coarse){
+  #phone-clock-toggle{display:inline-flex}
+  #phone-clock-screen[hidden]{display:none!important}
+  #immersive.phone-clock .immersive-top,#immersive.phone-clock .immersive-grid{visibility:hidden;opacity:0;pointer-events:none}
+  #immersive .phone-clock-screen{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;width:100%;height:var(--nw-phone-height,100dvh);overflow:hidden;background:linear-gradient(145deg,rgba(69,119,56,.86),rgba(20,43,35,.96) 58%,rgba(8,13,17,.99));isolation:isolate}
+  #immersive .phone-clock-screen[hidden]{display:none!important}
+  #immersive .phone-clock-screen::before{content:"";position:absolute;z-index:-2;inset:-10%;background-image:var(--cover-url,none);background-position:center;background-size:cover;filter:blur(46px) saturate(1.25);opacity:.43;transform:scale(1.16)}
+  #immersive .phone-clock-screen::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(145deg,rgba(70,123,50,.62),rgba(9,16,20,.79) 68%,rgba(3,5,8,.96))}
+  #immersive .phone-clock-exit,#immersive .phone-clock-lyrics{position:absolute;z-index:1;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(9,14,14,.34);color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  #immersive .phone-clock-exit{top:calc(14px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));min-height:40px;padding:0 13px}
+  #immersive .phone-clock-exit .icon{width:18px;height:18px;transform:rotate(90deg)}
+  #immersive .phone-clock-lyrics{top:calc(14px + env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));min-height:40px;padding:0 13px;font-size:.82rem}
+  #immersive .phone-clock-lyrics .icon{width:17px;height:17px}
+  #immersive .phone-clock-time{display:flex;align-items:baseline;gap:.12em;color:#fff;font-size:clamp(4.5rem,21vw,9rem);font-weight:700;line-height:.95;letter-spacing:-.065em;font-variant-numeric:tabular-nums;text-shadow:0 8px 44px rgba(0,0,0,.24)}
+  #immersive .phone-clock-time small{font-size:.28em;letter-spacing:-.02em;opacity:.78}
+  #immersive .phone-clock-song{position:absolute;left:max(24px,env(safe-area-inset-left,0px));right:max(24px,env(safe-area-inset-right,0px));bottom:calc(118px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;min-width:0}
+  #immersive .phone-clock-song img{width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,.3)}
+  #immersive .phone-clock-song>span{display:flex;flex-direction:column;min-width:0;gap:4px}
+  #immersive .phone-clock-song strong,#immersive .phone-clock-song>span>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #immersive .phone-clock-song strong{font-size:1rem}
+  #immersive .phone-clock-song>span>span{font-size:.84rem;color:rgba(255,255,255,.7)}
+  #immersive .phone-clock-controls{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:clamp(24px,12vw,54px);transform:translateX(-50%)}
+  #immersive .phone-clock-controls .icon-button{width:48px;height:48px;border:0;background:rgba(255,255,255,.09);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  #immersive .phone-clock-controls .phone-clock-play{width:64px;height:64px;background:#fff;color:#121715}
+  #immersive.phone-clock .full-controls{visibility:hidden;opacity:0;pointer-events:none}
+}
+
+@media(max-width:900px) and (orientation:landscape) and (pointer:coarse){
+  #immersive .phone-clock-time{position:absolute;top:42%;transform:translateY(-50%);font-size:clamp(3.6rem,14vw,6.5rem)}
+  #immersive .phone-clock-song{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  #immersive .phone-clock-controls{bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:clamp(18px,8vw,42px)}
+  #immersive .phone-clock-controls .icon-button{width:42px;height:42px}
+  #immersive .phone-clock-controls .phone-clock-play{width:54px;height:54px}
+}
+
+@media(max-width:900px) and (pointer:coarse) and (prefers-reduced-motion:reduce){#immersive.phone-clock .phone-clock-screen::before{filter:blur(30px)}}
+
+/* Wide player composition: artwork on the left, song/lyrics on the right, controls aligned below. */
+@media(min-width:901px){
+  #immersive[data-player-layout="wide"] .immersive-grid{position:absolute;inset:104px 7vw 38px;display:grid;grid-template-columns:minmax(340px,.88fr) minmax(0,1.12fr);grid-template-rows:minmax(0,1fr) auto auto;gap:0 clamp(48px,6vw,124px);width:auto;height:auto;min-height:0;padding:0;align-items:stretch;justify-content:stretch;overflow:visible}
+  #immersive[data-player-layout="wide"].focus-mode .immersive-grid{inset:18px 7vw 34px}
+  #immersive[data-player-layout="wide"] .album-stage{display:contents}
+  #immersive[data-player-layout="wide"] .album-halo,#immersive[data-player-layout="wide"] .vinyl-disc{display:none}
+  #immersive[data-player-layout="wide"] .big-cover{grid-column:1;grid-row:1;justify-self:center;align-self:center;width:min(100%,calc(var(--nw-viewport-height,100dvh)*.48),calc(var(--nw-viewport-width,100vw)*.26),560px);max-width:none;height:auto;aspect-ratio:1;object-fit:cover;margin:0;border-radius:26px;box-shadow:0 26px 72px rgba(0,0,0,.34)}
+  #immersive[data-player-layout="wide"] .track-heading{position:relative;grid-column:1;grid-row:2;align-self:center;z-index:4;display:block;width:100%;margin:0;text-align:center}
+  #immersive[data-player-layout="wide"] .track-heading>div{width:100%;min-width:0}
+  #immersive[data-player-layout="wide"] .track-heading h2{font-size:clamp(2rem,3.6vw,4.5rem);line-height:1.12;-webkit-line-clamp:2;overflow-wrap:anywhere}
+  #immersive[data-player-layout="wide"] .track-heading p{font-size:clamp(1rem,1.4vw,1.35rem);margin-top:7px}
+  #immersive[data-player-layout="wide"] .track-heading .favorite-action{position:absolute;right:0;top:50%;width:50px;height:50px;flex:0 0 auto;transform:translateY(-50%)}
+  #immersive[data-player-layout="wide"] .lyric-stage{grid-column:2;grid-row:1 / span 2;align-self:stretch;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:none;min-height:0;padding:0;top:var(--lyric-position,0px)}
+  #immersive[data-player-layout="wide"][data-align="cover"] .lyric-stage{top:var(--lyric-position,0px)}
+  #immersive[data-player-layout="wide"] .lyric-caption{margin:0 0 8px;font-size:.78rem}
+  #immersive[data-player-layout="wide"][data-lyric-layout] .lyric-window{width:100%;height:clamp(300px,48dvh,520px);min-height:0}
+  #immersive[data-player-layout="wide"] .lyric-line{font-size:calc(clamp(1.35rem,2.45vw,2.35rem)*var(--lyric-scale));line-height:1.5}
+  #immersive[data-player-layout="wide"] .lyric-line.active{color:#fff;text-shadow:0 0 26px color-mix(in srgb,var(--accent) 44%,transparent)}
+  #immersive[data-player-layout="wide"] .player-seek{grid-column:1;grid-row:3;align-self:center;width:100%;margin:0}
+  #immersive[data-player-layout="wide"] .full-controls{grid-column:2;grid-row:3;position:relative;left:auto;right:auto;bottom:auto;align-self:center;width:100%;max-width:none;margin:0;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;justify-content:space-around}
+  #immersive[data-player-layout="wide"] .full-controls .icon-button{width:58px;height:58px}
+  #immersive[data-player-layout="wide"] .full-controls .big-play{width:76px;height:76px}
+  #immersive[data-player-layout="wide"].instrumental-scene .lyric-stage{padding-top:0}
+  #immersive[data-player-layout="wide"].instrumental-scene .lyric-caption{margin:0 0 14px}
+}
+
+/* The same split hierarchy works in landscape phones; portrait keeps its swipe-to-lyrics pages. */
+@media(max-width:900px) and (orientation:landscape) and (pointer:coarse){
+  #immersive .immersive-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:minmax(0,1fr) auto;gap:0 16px;padding:48px max(20px,env(safe-area-inset-right,0px)) calc(65px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));overflow:hidden}
+  #immersive .album-stage{display:contents}
+  #immersive .album-halo,#immersive .vinyl-disc{display:none}
+  #immersive .big-cover{grid-column:1;grid-row:1;justify-self:center;align-self:center;position:relative;inset:auto;width:min(100%,calc(var(--nw-phone-height,100dvh)*.48),270px);height:auto;max-width:none;max-height:none;aspect-ratio:1;object-fit:cover;margin:0;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.34)}
+  #immersive .track-heading{grid-column:2;grid-row:1;align-self:start;z-index:4;width:100%;margin:0;gap:8px}
+  #immersive .track-heading h2{font-size:clamp(1rem,2.8vw,1.5rem);line-height:1.15;-webkit-line-clamp:2}
+  #immersive .track-heading p{font-size:.78rem;margin-top:3px}
+  #immersive .track-heading .favorite-action{width:36px;height:36px}
+  #immersive .lyric-stage{grid-column:2;grid-row:1;align-self:stretch;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:none;min-height:0;padding:44px 0 0;top:0}
+  #immersive[data-align="cover"] .lyric-stage{top:0}
+  #immersive .lyric-caption{margin:0 0 6px;font-size:.68rem}
+  #immersive[data-lyric-layout] .lyric-window{height:min(calc(var(--nw-phone-height,100dvh)*.36),230px);min-height:0}
+  #immersive .lyric-line,#immersive .lyric-line.paired-origin,#immersive .lyric-line.paired-translation{font-size:calc(clamp(.92rem,2.5vw,1.3rem)*var(--lyric-scale));line-height:1.45}
+  #immersive .player-seek{grid-column:1;grid-row:2;width:100%;margin:0;align-self:center}
+  #immersive .full-controls{grid-column:2;grid-row:2;position:relative;left:auto;right:auto;bottom:auto;transform:none;align-self:center;width:100%;max-width:none;margin:0;padding:2px 4px;border-radius:18px;justify-content:space-around}
+  #immersive .full-controls .icon-button{width:38px;height:38px}
+  #immersive .full-controls .big-play{width:46px;height:46px}
+  #immersive.instrumental-scene .lyric-stage{padding-top:0}
+}
+
+/* Native fullscreen must cover the browser's entire current viewport on both phone and desktop. */
+#immersive:fullscreen,#immersive:-webkit-full-screen{position:fixed;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:var(--base)!important}
+
+@media(max-width:900px) and (max-height:350px) and (orientation:landscape) and (pointer:coarse){
+  #immersive .immersive-grid{padding-top:42px;padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  #immersive .big-cover{width:min(100%,calc(var(--nw-phone-height,100dvh)*.48),190px)}
+  #immersive .lyric-stage{padding-top:34px}
+  #immersive[data-lyric-layout] .lyric-window{height:min(calc(var(--nw-phone-height,100dvh)*.28),110px)}
+  #immersive.instrumental-scene .lyric-stage{padding-top:0}
+}
+
+/* Only timed lyric tokens receive karaoke emphasis. */
+.lyric-token.is-sung .lyric-token-ink{color:#fff;opacity:1}

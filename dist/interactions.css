@@ -1,0 +1,64 @@
+/* Shared feedback for every theme, including controls created after navigation. */
+@property --album-accent{syntax:'<color>';inherits:true;initial-value:#c5b5ec}
+html{transition:--album-accent var(--nw-background-duration,1000ms) ease}
+html:has(body.motion-disabled){transition:none}
+html[data-nw-theme] body input.seek{background:linear-gradient(to right,var(--album-accent,var(--accent)) 0%,var(--album-accent,var(--accent)) var(--fill,0%),#eee0ff24 var(--fill,0%),#eee0ff24 100%)}
+html[data-nw-theme] body input.seek::-webkit-slider-thumb{background:color-mix(in srgb,var(--album-accent,var(--accent)) 70%,white)}
+html[data-nw-theme] body input.seek::-moz-range-thumb{background:color-mix(in srgb,var(--album-accent,var(--accent)) 70%,white)}
+/* The song entry floats with the shared hover motion, without a second pill. */
+html[data-nw-theme] body #dock .dock-song{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html body .track-row[data-row]{cursor:pointer}
+html body .track-row[data-row]:has(.track-select:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+html[data-nw-theme] body .track-row .track-select{border-radius:12px;background:transparent!important;box-shadow:none!important;outline:none!important;translate:none!important}
+html[data-nw-theme] body :is(button,a[href],[role="button"],select,input){transition:translate var(--nw-ui-duration,180ms) ease,scale var(--nw-ui-duration,180ms) ease,background-color var(--nw-ui-duration,180ms) ease,border-color var(--nw-ui-duration,180ms) ease,color var(--nw-ui-duration,180ms) ease,box-shadow var(--nw-ui-duration,180ms) ease!important}
+html[data-nw-theme] body :is(button,a[href],[role="button"]) > .icon{transition:scale var(--nw-ui-duration,180ms) ease!important;transform-origin:center}
+html[data-nw-theme] body :is(button,a[href],[role="button"]):focus-visible{outline:2px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
+html[data-nw-theme] body :is(button,a[href],[role="button"]):active:not(:disabled):not([aria-disabled="true"]):not(.lyric-line){translate:0 0!important;scale:.97!important}
+html[data-nw-theme] body :is(button[aria-pressed="true"],button[aria-checked="true"],button[aria-expanded="true"],a[aria-current="page"]):not(.lyric-line){color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+html[data-nw-theme] body :is(input,select):focus-visible{outline:2px solid var(--accent);outline-offset:3px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
+html[data-nw-theme] body .search-field input:focus{outline:none;box-shadow:none}
+html[data-nw-theme] body .search-field:focus-within{border-color:color-mix(in srgb,var(--accent) 65%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+html[data-nw-theme] body input[type="range"]::-webkit-slider-thumb{transition:scale var(--nw-ui-duration,180ms) ease,box-shadow var(--nw-ui-duration,180ms) ease}
+html[data-nw-theme] body input[type="range"]:active::-webkit-slider-thumb{scale:1.15;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 16%,transparent)}
+@media(hover:hover) and (pointer:fine){
+ html[data-nw-theme] body :is(button,a[href],[role="button"]):hover:not(:disabled):not([aria-disabled="true"]):not(.lyric-line){translate:0 -2px!important;background-color:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 42%,#ffffff20);box-shadow:0 5px 16px #0002}
+ html[data-nw-theme] body :is(button,a[href],[role="button"]):hover:not(:disabled):not([aria-busy="true"]) > .icon{scale:1.06}
+ html[data-nw-theme] body :is(button,a[href],[role="button"]):active:not(:disabled):not(.lyric-line){translate:0 0!important}
+}
+/* Lyrics keep their synchronised emphasis; keyboard and press feedback remain visible. */
+html[data-nw-theme] body .lyric-line:active{opacity:.75!important}
+html[data-nw-theme] body.motion-disabled :is(button,a[href],[role="button"],input,select),html[data-nw-theme] body.motion-disabled .icon{transition:none!important;translate:none!important;scale:1!important}
+@media(prefers-reduced-motion:reduce){html[data-nw-theme] body :is(button,a[href],[role="button"],input,select),html[data-nw-theme] body .icon{transition:none!important;translate:none!important;scale:1!important}}
+
+/* Desktop album feedback belongs to the whole card, not two nested buttons. */
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+ html[data-nw-theme] body .album-card{transition:translate var(--nw-ui-duration,180ms) ease,box-shadow var(--nw-ui-duration,180ms) ease}
+ html[data-nw-theme] body .album-card:is(:hover,:focus-within){translate:0 -4px;box-shadow:0 16px 32px #0003}
+ html[data-nw-theme] body .album-card :is(.album-cover-button,.album-card-meta):hover{translate:none!important}
+ html[data-nw-theme] body .album-card .album-cover-button:hover .album-cover{transform:none;box-shadow:0 10px 22px #0002}
+ html[data-nw-theme] body .album-card:has(button:active){translate:0 -1px}
+ html[data-nw-theme] body.motion-disabled .album-card{translate:none;transition:none}
+}
+/* Rounded switches keep a visible thumb and the theme accent in both states. */
+@media(min-width:901px){
+ html[data-nw-theme] body #listening-dialog input[type="checkbox"]{appearance:none;-webkit-appearance:none;position:relative;box-sizing:border-box;width:38px;height:22px;min-width:38px;flex:0 0 38px;margin:0;border:1px solid #e1e8ff30;border-radius:999px;background:#ffffff12;cursor:pointer;vertical-align:middle}
+ html[data-nw-theme] body #listening-dialog input[type="checkbox"]::before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#c5c9d4;box-shadow:0 1px 4px #0004;transition:translate var(--nw-ui-duration,180ms) ease,background-color var(--nw-ui-duration,180ms) ease}
+ html[data-nw-theme] body #listening-dialog input[type="checkbox"]:checked{background:color-mix(in srgb,var(--accent) 25%,transparent);border-color:color-mix(in srgb,var(--accent) 65%,transparent)}
+ html[data-nw-theme] body #listening-dialog input[type="checkbox"]:checked::before{translate:16px 0;background:var(--accent)}
+ html[data-nw-theme] body.motion-disabled #listening-dialog input[type="checkbox"]::before{transition:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{transition:none}
+ html[data-nw-theme] body .album-card:is(:hover,:focus-within),html[data-nw-theme] body .album-card:has(button:active){translate:none}
+ html[data-nw-theme] body #listening-dialog input[type="checkbox"]::before{transition:none}
+}
+/* Keep pause available while the stream catches up. */
+[data-action="toggle"][aria-busy="true"]{position:relative;cursor:progress}
+[data-action="toggle"][aria-busy="true"]::after{content:"";position:absolute;inset:3px;border:2px solid transparent;border-top-color:currentColor;border-radius:50%;pointer-events:none;animation:nw-buffering 1.2s linear infinite}
+@keyframes nw-buffering{to{transform:rotate(360deg)}}
+body.motion-disabled [data-action="toggle"][aria-busy="true"]::after{animation:none}
+@media(prefers-reduced-motion:reduce){[data-action="toggle"][aria-busy="true"]::after{animation:none}}
+/* Give the queue toolbar and its first song distinct breathing room. */
+#queue-dialog [data-queue-clear]{margin-bottom:18px}
+/* The fixed player must cover the scrollbar slot while the page is locked. */
+html:has(body.player-open){scrollbar-gutter:auto}

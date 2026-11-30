@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),pick=require('../dist/album-discovery.js');
+const albums=['fresh','rare','heavy','previous'].map(key=>({key,tracks:[{id:key}]}));
+let seed=42;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+const wins={fresh:0,rare:0,heavy:0,previous:0};
+for(let i=0;i<2000;i++)wins[pick(albums,{history:{rare:{count:1},heavy:{count:30}},previous:['previous'],random,limit:1})[0].key]++;
+assert.ok(wins.fresh>wins.rare*2,'unheard albums should be favoured over played albums');
+assert.ok(wins.rare>wins.heavy*3,'rarely heard albums should be favoured over heavy rotation');
+assert.ok(wins.fresh>wins.previous*2,'previous recommendations should receive less exposure');
+assert.equal(pick(albums,{random}).length,4);assert.equal(new Set(pick(albums,{random}).map(a=>a.key)).size,4);
+assert.deepEqual(pick([]),[]);assert.equal(albums[0].key,'fresh','ranking must not mutate the library order');
+console.log('PASS: discovery favours unheard and rare albums, rotates previous picks, handles small libraries without duplicates');
